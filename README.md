@@ -11,4 +11,6 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Pushes to `master` are built and deployed to GitHub Pages by `.github/workflows/jekyll.yml`.
+## Publish
+
+In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Pushes to `master` are then built and deployed by `.github/workflows/jekyll.yml`.
