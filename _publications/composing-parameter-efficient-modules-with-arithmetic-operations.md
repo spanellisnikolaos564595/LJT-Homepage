@@ -5,7 +5,6 @@ permalink: /publication/composing-parameter-efficient-modules-with-arithmetic-op
 year: 2023
 order: 6
 venue: 'NeurIPS 2023'
-citation: 'Jinghan Zhang, Shiqi Chen, <strong>Junteng Liu</strong>, Junxian He. (2023). NeurIPS 2023.'
 ---
 
-Published in *NeurIPS 2023*, 2023.
+Jinghan Zhang, Shiqi Chen, **Junteng Liu**, Junxian He.

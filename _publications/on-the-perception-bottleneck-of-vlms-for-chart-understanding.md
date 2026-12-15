@@ -5,7 +5,6 @@ permalink: /publication/on-the-perception-bottleneck-of-vlms-for-chart-understan
 year: 2025
 order: 2
 venue: 'arXiv'
-citation: '<strong>Junteng Liu</strong>, Weihao Zeng, Xiwen Zhang, Yijun Wang, Zifei Shan, Junxian He. (2025). arXiv.'
 ---
 
-Published in *arXiv*, 2025.
+**Junteng Liu**, Weihao Zeng, Xiwen Zhang, Yijun Wang, Zifei Shan, Junxian He.
