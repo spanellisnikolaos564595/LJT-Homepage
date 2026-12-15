@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 jobs:
   check:
@@ -24,25 +23,35 @@ jobs:
       - name: Minify JS files
         run: uglifyjs assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js
       - name: Build with Jekyll
-        run: bundle exec jekyll build
+        run: bundle exec jekyll build --baseurl "/LJT-Homepage"
         env:
           JEKYLL_ENV: production
-      - name: Record Pages setup response
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Inspect built pages
         run: |
-          set +e
-          echo '{"build_type":"workflow"}' > /tmp/pages-source.json
-          {
-            echo "POST /repos/{owner}/{repo}/pages"
-            gh api -X POST "repos/${{ github.repository }}/pages" --input /tmp/pages-source.json 2>&1
-            echo "exit=$?"
-          } > pages-setup-report.txt
-          cat pages-setup-report.txt
+          python3 - <<'PY' > site-preview.txt
+          import re, pathlib
+          for p in ['_site/index.html', '_site/publications/index.html']:
+              html = pathlib.Path(p).read_text()
+              html = re.sub(r'<(script|style)\b.*?</\1>', '', html, flags=re.S)
+              text = re.sub(r'<[^>]+>', ' ', html)
+              text = re.sub(r'\s+', ' ', text)
+              print('====', p, '====')
+              print(text)
+              print()
+          print('==== Generated publication pages ====')
+          for p in sorted(pathlib.Path('_site/publication').glob('*/index.html')):
+              print(p)
+          print('==== Leftover template placeholders ====')
+          for p in pathlib.Path('_site').rglob('*.html'):
+              if re.search(r'Your Name|Paper Title Number|GitHub University|Red Brick University', p.read_text()):
+                  print(p)
+          PY
+          cat site-preview.txt
       - name: Save report
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add pages-setup-report.txt
-          git commit -m "Record Pages setup diagnostic [skip ci]"
+          git rm -f pages-setup-report.txt
+          git add site-preview.txt
+          git commit -m "Record rendered site preview [skip ci]"
           git push
